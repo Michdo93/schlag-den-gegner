@@ -1,0 +1,50 @@
+html { font-size: 1.6667vmin; } /* 1rem = 18px bei 1080 Zeilen */
+body { background: none; overflow: hidden; display: grid; grid-template-rows: 1fr auto; font-size: 2rem; }
+#licht { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+#licht i { position: absolute; top: -20%; height: 150%; width: 62%; opacity: .2; transition: opacity .25s, width .35s; background: linear-gradient(to bottom, var(--t), transparent 78%); }
+#licht .tA { left: -8%; clip-path: polygon(0 0, 38% 0, 100% 100%, 0 100%); }
+#licht .tB { right: -8%; clip-path: polygon(62% 0, 100% 0, 100% 100%, 0 100%); }
+body[data-dran=A] #licht .tA, body[data-dran=B] #licht .tB { opacity: .85; width: 84%; }
+body[data-dran=A] #licht .tB, body[data-dran=B] #licht .tA { opacity: .03; }
+#buehne { min-height: 0; padding: 4rem 6rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2.2rem; }
+h1 { font-size: 11rem; letter-spacing: -.01em; } h2 { font-size: 6.4rem; } .leise { color: var(--leise); }
+.rolle { font: 600 2.6rem var(--schau); color: var(--leise); }
+
+#leiste { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; background: #0b0c15; border-top: .3rem solid var(--linie); }
+#leiste:empty { display: none; }
+.lt { display: flex; align-items: center; gap: 2rem; padding: 1rem 3rem; font: 800 3.4rem var(--schau); min-width: 0; }
+.lt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lt b { background: var(--t); color: #12131f; min-width: 6rem; padding: 0 1.2rem; text-align: center; font-size: 5rem; line-height: 1.15; }
+.lt.tB { flex-direction: row-reverse; } .lt small { font: 600 2rem var(--schau); color: var(--leise); white-space: nowrap; }
+.lm { padding: 1rem 2.5rem; align-self: center; text-align: center; font: 600 2.2rem/1.15 var(--schau); color: var(--leise); } .lm b { color: var(--text); display: block; }
+
+.kacheln { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; width: 100%; }
+.kachel { background: #1d1f31dd; border-left: .7rem solid var(--linie); padding: 1.1rem 1.6rem; text-align: left; min-height: 9.6rem; display: flex; gap: 1.4rem; align-items: center; font: 600 2.5rem/1.05 var(--schau); }
+.kachel b { font: 800 4.6rem/1 var(--schau); min-width: 2ch; } .kachel.A { border-color: var(--a); } .kachel.B { border-color: var(--b); } .kachel.A b { color: var(--a); } .kachel.B b { color: var(--b); }
+.kachel.jetzt { outline: .35rem solid var(--text); } .kachel.zu { color: var(--leise); } .viele .kachel { min-height: 6.4rem; font-size: 2rem; }
+
+.stand { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; width: 100%; }
+.stand div { min-width: 0; } .stand h2 { font-size: 5.4rem; overflow-wrap: anywhere; } .stand .gross { font: 800 27rem/.9 var(--schau); color: var(--t); font-variant-numeric: tabular-nums; }
+.balken { width: 100%; height: 3.4rem; background: #0b0c15; display: flex; justify-content: space-between; position: relative; } .balken i { transition: width 1s; background: var(--t); } .balken::after { content: ''; position: absolute; left: 50%; top: -.8rem; bottom: -.8rem; width: .35rem; background: var(--text); }
+.ruf { background: var(--warn); color: #221a00; padding: .4rem 2rem; font: 800 3.4rem var(--schau); }
+.torte { display: flex; align-items: center; gap: 7rem; } .torte svg { width: 62vh; height: 62vh; } .torte circle { transition: stroke-dasharray 1s, stroke-dashoffset 1s; }
+.legende { text-align: left; font: 600 3.6rem/1.2 var(--schau); display: grid; gap: 2.4rem; } .legende b { display: block; font-size: 8rem; line-height: .95; font-weight: 800; color: var(--t, var(--leise)); }
+
+.trommel { height: 13rem; overflow: hidden; width: 100%; } .trommel h1 { height: 13rem; line-height: 13rem; white-space: nowrap; font-size: min(11rem, calc(150rem / var(--n, 14))); }
+.nr { font: 800 5rem var(--schau); color: #12131f; background: var(--text); padding: 0 2.4rem; } .beschr { font-size: 3rem; max-width: 100rem; }
+.duell { display: flex; gap: 3rem; font: 800 4.4rem var(--schau); align-items: baseline; } .duell .tA, .duell .tB { color: var(--t); } .duell small { color: var(--leise); font-size: 2.6rem; }
+.erscheint { animation: rein .5s 2.9s both; } @keyframes rein { from { opacity: 0; transform: translateY(2rem); } }
+
+.frage { font: 600 5.4rem/1.12 var(--schau); max-width: 120rem; text-wrap: balance; } .frage.lang { font-size: 4.2rem; } .antwort { font: 800 7.4rem/1.05 var(--schau); color: var(--gut); text-wrap: balance; } .antwort.lang { font-size: 4.8rem; } .info { font-size: 2.4rem; color: var(--leise); max-width: 100rem; margin: 0; }
+.hinweise { list-style: none; margin: 0; padding: 0; font: 600 3.8rem/1.2 var(--schau); display: grid; gap: .9rem; }
+.bild { position: relative; flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; display: grid; place-items: center; } .bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: var(--fx) var(--fy); } .bild canvas { position: absolute; height: 100%; max-width: 100%; image-rendering: pixelated; object-fit: contain; }
+.ruft { font: 800 8.5rem/1 var(--schau); background: var(--t); color: #12131f; padding: .4rem 3.5rem .8rem; animation: knall .22s; } .ruft small { font: 600 3.2rem var(--schau); margin-left: 2rem; } @keyframes knall { from { transform: scale(1.35); opacity: 0; } }
+.zeit { font: 800 9rem/1 var(--schau); font-variant-numeric: tabular-nums; } .zeit.eilig { color: var(--schlecht); } .zeit.riesig { font-size: 24rem; }
+.optionen { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; width: 110rem; max-width: 100%; } .optionen div { background: var(--flaeche2); padding: 1.4rem 2rem; font: 600 4rem var(--schau); } .optionen .ja { background: var(--gut); color: #06210f; }
+.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; width: 100%; } .feld { border-top: .8rem solid var(--t); background: #1d1f31dd; padding: 1.6rem 2rem; min-width: 0; } .feld h3 { font-size: 3rem; color: var(--t); } .feld .wert { font: 800 7.6rem/1.1 var(--schau); overflow-wrap: anywhere; } .feld .wert.lang { font-size: 4.4rem; } .feld.punkt { background: var(--t); color: #12131f; } .feld.punkt h3 { color: inherit; } .feld .ab { font-size: 2.6rem; }
+.feld canvas { height: 42vh; width: auto; max-width: 100%; aspect-ratio: 4/3; display: block; margin: .8rem auto 0; }
+.zeile { display: flex; gap: 4rem; align-items: center; justify-content: center; font: 800 3.6rem var(--schau); } .zeile .zeit { font-size: 6rem; } .zeile .tA, .zeile .tB { color: var(--t); } .zeile small { font: 600 2.8rem var(--schau); color: var(--leise); margin-left: 1rem; } .zeile .ein { color: var(--gut); }
+.drin { color: var(--gut); font: 800 4.6rem var(--schau); } .fehlt { color: var(--leise); font: 600 4.6rem var(--schau); }
+.kartenfeld { flex: 1 1 0; min-height: 0; width: 100%; } .karte { width: 100%; height: 100%; display: block; } .leinwand { flex: 1 1 0; min-height: 0; aspect-ratio: 4/3; } .leinwand canvas { height: 100%; width: 100%; }
+#video { position: fixed; inset: 3rem 6rem 13rem; width: calc(100% - 12rem); height: calc(100% - 16rem); object-fit: contain; }
+#schwarz { position: fixed; inset: 0; background: #000; z-index: 50; } #ton { position: fixed; inset: auto auto 3rem 50%; transform: translateX(-50%); z-index: 60; font-size: 2.4rem; padding: 1.4rem 3rem; border: 0; background: var(--warn); color: #221a00; font-weight: 600; cursor: pointer; }
+.sieger h1 { color: var(--t); font-size: 17rem; overflow-wrap: anywhere; }

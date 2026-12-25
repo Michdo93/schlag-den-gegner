@@ -1,0 +1,20 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: schlag-den-gegner }
+      - uses: actions/checkout@v4
+        with: { repository: Michdo93/schlag-den-gegner-spiele, path: schlag-den-gegner-spiele }
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm ci
+        working-directory: schlag-den-gegner
+      - run: npm test
+        working-directory: schlag-den-gegner

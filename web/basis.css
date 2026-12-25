@@ -1,0 +1,19 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(schriften/barlow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(schriften/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url(schriften/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url(schriften/barlow-condensed-latin-800-normal.woff2) format('woff2'); }
+:root {
+  --a: #ff9d2e; --b: #2ec4f1; --grund: #12131f; --flaeche: #1d1f31; --flaeche2: #292c44; --linie: #3a3e5c;
+  --text: #f4f3ee; --leise: #a9adc6; --gut: #57d38c; --schlecht: #ff6b6b; --warn: #ffd35c;
+  --schrift: Barlow, system-ui, 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  --schau: 'Barlow Condensed', Barlow, 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--grund); color: var(--text); font: 400 16px/1.45 var(--schrift); }
+h1, h2, h3 { font-family: var(--schau); font-weight: 800; line-height: 1.05; margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.zahl { font-variant-numeric: tabular-nums; }
+.tA { --t: var(--a); } .tB { --t: var(--b); }
+[hidden] { display: none !important; }
+#getrennt { position: fixed; inset: auto 0 0 0; z-index: 99; padding: .5em 1em; text-align: center; background: var(--schlecht); color: #1a0505; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
